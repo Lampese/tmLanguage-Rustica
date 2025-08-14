@@ -1,0 +1,222 @@
+{
+  "scopeName": "source.mor",
+  "name": "mor",
+  "fileTypes": ["mor"],
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#enums"
+    },
+    {
+      "include": "#effects"
+    },
+    {
+      "include": "#functions"
+    },
+    {
+      "include": "#variables"
+    },
+    {
+      "include": "#types"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.line.double-slash.mor",
+          "match": "//.*$"
+        },
+        {
+          "name": "comment.block.mor",
+          "begin": "/\\*",
+          "end": "\\*/"
+        }
+      ]
+    },
+    "strings": {
+      "patterns": [
+        {
+          "name": "string.quoted.double.mor",
+          "begin": "\"",
+          "end": "\"",
+          "patterns": [
+            {
+              "name": "constant.character.escape.mor",
+              "match": "\\\\."
+            }
+          ]
+        }
+      ]
+    },
+    "constants": {
+      "patterns": [
+        {
+          "name": "constant.numeric.integer.mor",
+          "match": "\\b\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.float.mor",
+          "match": "\\b\\d+\\.\\d+\\b"
+        },
+        {
+          "name": "constant.language.mor",
+          "match": "\\b(true|false|\\(\\))\\b"
+        }
+      ]
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.mor",
+          "match": "\\b(if|else|while|break|return|let|mut|in|with|handle|resume)\\b"
+        },
+        {
+          "name": "keyword.other.mor",
+          "match": "\\b(fn|enum|effect|match|case|hn)\\b"
+        },
+        {
+          "name": "storage.type.function.arrow.mor",
+          "match": "->"
+        },
+        {
+          "name": "storage.type.function.arrow.mor",
+          "match": "=>"
+        },
+        {
+          "name": "storage.type.function.arrow.mor",
+          "match": "~>"
+        },
+        {
+          "name": "keyword.operator.assignment.mor",
+          "match": "="
+        },
+        {
+          "name": "keyword.operator.other.mor",
+          "match": "\\|>"
+        },
+        {
+          "name": "keyword.operator.comparison.mor",
+          "match": "(===|==|!=|>=|<=|(?<!-)(?<!\\|)>(?!>)|<(?!<))"
+        },
+        {
+          "name": "keyword.operator.logical.mor",
+          "match": "(\\bnot\\b|&&|\\|\\|)"
+        },
+        {
+          "name": "keyword.operator.bitwise.mor",
+          "match": "(\\|(?!\\|)(?!>)|&(?!&)|\\^|<<|>>)"
+        },
+        {
+          "name": "keyword.operator.math.mor",
+          "match": "(\\+|-(?!>)|\\*|%|/)"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "entity.name.type.mor",
+          "match": "\\b(Int|Bool|Unit|Text)\\b"
+        },
+        {
+          "name": "entity.name.type.mor",
+          "match": "\\b([A-Z][a-zA-Z0-9_]*)\\b"
+        }
+      ]
+    },
+    "functions": {
+      "patterns": [
+        {
+          "name": "entity.name.function.mor",
+          "match": "\\b([a-z][a-zA-Z0-9_]*)\\s*\\(",
+          "captures": {
+            "1": { "name": "entity.name.function.mor" }
+          }
+        },
+        {
+          "name": "entity.name.function.mor",
+          "match": "(?<=\\bfn\\s+)\\b([a-zA-Z_][a-zA-Z0-9_]*)\\b"
+        }
+      ]
+    },
+    "variables": {
+      "patterns": [
+        {
+          "name": "variable.other.mor",
+          "match": "\\b([a-z][a-zA-Z0-9_]*)\\b"
+        }
+      ]
+    },
+    "enums": {
+      "patterns": [
+        {
+          "name": "meta.enum.mor",
+          "begin": "\\b(enum)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.mor" },
+            "2": { "name": "entity.name.type.enum.mor" }
+          },
+          "patterns": [
+            {
+              "include": "#enum-variants"
+            }
+          ]
+        }
+      ]
+    },
+    "enum-variants": {
+      "patterns": [
+        {
+          "name": "constant.language.mor",
+          "match": "\\b([A-Z][a-zA-Z0-9_]*)\\b"
+        },
+        {
+          "name": "constant.language.mor",
+          "match": "\\b([A-Z][a-zA-Z0-9_]*)\\b"
+        }
+      ]
+    },
+    "effects": {
+      "patterns": [
+        {
+          "name": "meta.effect.mor",
+          "begin": "\\b(effect)\\s+([a-zA-Z_][a-zA-Z0-9_]*)\\s*\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "1": { "name": "keyword.other.mor" },
+            "2": { "name": "entity.name.type.effect.mor" }
+          },
+          "patterns": [
+            {
+              "include": "#effect-operations"
+            }
+          ]
+        }
+      ]
+    },
+    "effect-operations": {
+      "patterns": [
+        {
+          "name": "entity.name.function.effect.mor",
+          "match": "\\b([a-zA-Z_][a-zA-Z0-9_]*)\\s*\\("
+        }
+      ]
+    },
+    "operators": {
+      "patterns": []
+    }
+  }
+}

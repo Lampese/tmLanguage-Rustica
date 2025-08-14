@@ -1,0 +1,17 @@
+{
+  "name": "tmLanguage-Rustica",
+  "version": "0.0.1",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Lampese/tmLanguage-Rustica.git"
+  },
+  "author": "Lampese",
+  "scripts": {
+    "test": "vscode-tmgrammar-test -g mor.tmLanguage.json test/draft.mor"
+  },
+  "dependencies": {
+    "vscode-tmgrammar-test": "^0.1.3",
+    "express": "^4.18.2",
+    "shiki": "^1.1.7"
+  }
+}

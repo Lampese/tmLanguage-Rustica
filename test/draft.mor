@@ -1,0 +1,79 @@
+// SYNTAX TEST "source.mor" "Mor language syntax test"
+
+enum Color{
+    Red
+    Green
+    Blue
+    RGB(Int, Int, Int)
+    Hex(Int)
+}
+
+fn to_rbg(color: Color) -> Color {
+    match color {
+        Blue => Hex(255)
+        Green => Hex(65280)
+        Red => Hex(16711680)
+        RGB(r, g, b) => Hex(lsl(r, 16) + lsl(g, 8) + lsl(b, 0))
+        Hex(hex) => Hex(hex)
+    }
+}
+
+enum Fun{
+    One((Int -> Int))
+    Two(((Int, Int) -> Int)) 
+}
+
+enum Option[T]{
+    Some(T)
+    Nothing
+}
+
+effect Exception[T]{
+    raise(String) -> T
+}
+
+effect KVStore[K, V]{
+    get(K) -> Option[V]
+    put(K, V) -> Unit
+}
+
+fn implement[K, V, T](map: Map[K, V]) -> ((<KVStore[K, V]> T) ~> T) {
+    hn {
+        get(key) => handle { resume(Map::get(map, key)) } with implement(map)
+        put(key, value) => {
+            let updated_map = Map::insert(map, key, value)
+            handle { resume() } with implement(updated_map)
+        }
+    }
+}
+
+fn in_memory[K, V, T, G](key_value_interactions: ((Unit) -> <KVStore[K, V], G> T)) -> <G> T {
+    handle { key_value_interactions() } with implement(Map::empty())
+}
+
+fn prog() -> <KVStore[Nat, Nat]> Text {
+    KVStore::put(3, 4)
+    KVStore::put(5, 6)
+    let maybe_four = KVStore::get(3)
+    Optional::map(Nat::toText(maybe_four)) |> Optional::getOrElse("nothing here")
+}
+
+fn main() -> <IO> Unit {
+    in_memory(prog) |> IO::println
+}
+
+fn pow(x: Int, y: Int) -> Int {
+    let mut result = x
+    let mut counter = 1
+    let never_catch = false
+    while counter <= y {
+        result = result * x
+        if never_catch {
+            break
+        }
+    }
+    if never_catch {
+        return
+    }
+    return result
+}
