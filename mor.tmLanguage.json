@@ -236,10 +236,6 @@
         {
           "name": "constant.language.mor",
           "match": "\\b([A-Z][a-zA-Z0-9_]*)\\b"
-        },
-        {
-          "name": "constant.language.mor",
-          "match": "\\b([A-Z][a-zA-Z0-9_]*)\\b"
         }
       ]
     },
