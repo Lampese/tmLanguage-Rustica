@@ -77,3 +77,79 @@ fn pow(x: Int, y: Int) -> Int {
     }
     return result
 }
+
+module UserModule
+
+import Core.Immutable.Map as M
+
+struct User {
+    id: db.UUID
+    name: String
+    movies: Link[Set[Movie, Multi]]
+}
+
+fn useMap() -> Map[String, String] {
+    let map = M.new()
+    map.set("key", "value")
+    map
+}
+
+// Card Mode: 
+// Single -> One
+// Empty -> None
+// Option -> Zero or One
+// Some -> One or More
+// Many -> Zero or More
+struct Movie {
+    id: db.UUID
+    title: String
+    director: Link[Person, {}]
+    actors: Set[Link[Person, {
+        character: String
+    }], Many]
+}
+
+pub fn getUser(id: db.UUID) -> <View> Set[User, Many] {
+    (view() : User) |> filter(fn(u) { u.id == id })
+}
+
+extern "db" fn union[A, B : Card](a : Set[User, A], b : Set[User, B]) -> Set[User, A + B]
+
+// Constraints on the cardinality
+extern "db" fn head[A : Card](a : Set[User, A + Single]) -> Set[User, Single]
+
+fn matchShape() -> <View> Set[User, Many] {
+    (view() : User) |> filter(fn(u) {
+        match u {
+            { id, name, movies } => {
+                id != null && name != "" && movies != null
+            }
+        }
+    })
+}
+
+// Corresponds to the EdgeQL syntax User.<actors[is Movie]
+fn revLinks() -> <View> Set[User, Multi] {
+    Movie.actors
+}
+
+// traits
+trait Functor[F : Type -> Type] {
+    fn map[A, B](fa: F[A], f: (A) -> B) -> F[B]
+}
+
+trait Monad[F : Type -> Type] : Functor[F] {
+    fn flatMap[A, B](fa: F[A], f: (A) -> F[B]) -> F[B]
+}
+
+fn g[F : Type -> Type, Functor[F]]() -> Unit {}
+
+
+fn h[F, Show[F]](f : F) -> String {
+    show(f)
+}
+
+// or implicitly
+fn h_implicit[Show[F]](f : F) -> String {
+    show(f)
+}
