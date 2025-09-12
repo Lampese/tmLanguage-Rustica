@@ -100,7 +100,7 @@
         },
         {
           "name": "keyword.other.mor",
-          "match": "\\b(fn|enum|effect|match|case|hn|struct|trait|module|import|extern|pub)\\b"
+          "match": "\\b(fn|api|enum|effect|match|case|hn|struct|concept|trait|module|import|extern|pub)\\b"
         },
         {
           "name": "storage.type.function.arrow.mor",
